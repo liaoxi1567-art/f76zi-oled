@@ -1,0 +1,62 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug (J-Link)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "jlink",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/blink.elf",
+            "device": "STM32F767ZI",
+            "interface": "swd",
+            "serialNumber": "000773714317",
+            "svdFile": "${workspaceFolder}/STM32F767.svd",
+            "gdbPath": "/usr/bin/gdb-multiarch",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "build",
+            "showDevDebugOutput": "none",
+            "rttConfig": {
+                "enabled": true,
+                "address": "auto",
+                "decoders": [
+                    {
+                        "port": 0,
+                        "type": "console",
+                        "label": "RTT terminal"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Debug (OpenOCD)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/blink.elf",
+            "device": "STM32F767ZI",
+            "svdFile": "${workspaceFolder}/STM32F767.svd",
+            "configFiles": [
+                "${workspaceFolder}/openocd.cfg"
+            ],
+            "gdbPath": "/usr/bin/gdb-multiarch",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "build",
+            "showDevDebugOutput": "none"
+        },
+        {
+            "name": "Attach (J-Link, 不复位)",
+            "type": "cortex-debug",
+            "request": "attach",
+            "servertype": "jlink",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/blink.elf",
+            "device": "STM32F767ZI",
+            "interface": "swd",
+            "serialNumber": "000773714317",
+            "svdFile": "${workspaceFolder}/STM32F767.svd",
+            "gdbPath": "/usr/bin/gdb-multiarch"
+        }
+    ]
+}

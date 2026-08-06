@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "make",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "clean",
+            "type": "shell",
+            "command": "make clean",
+            "problemMatcher": []
+        },
+        {
+            "label": "flash (J-Link)",
+            "type": "shell",
+            "command": "make flash",
+            "dependsOn": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "flash (OpenOCD)",
+            "type": "shell",
+            "command": "make flash-ocd",
+            "dependsOn": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "串口监视 (USART3 @115200)",
+            "type": "shell",
+            "command": "make monitor",
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated" }
+        }
+    ]
+}
